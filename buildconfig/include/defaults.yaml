@@ -1,0 +1,12 @@
+# Default parameter values shared by every environment.
+# Environment response files override these under their own `params:`.
+params:
+  namespace: game
+  registry: registry.mystic.example
+  loglevel: Information
+
+  matchmaker_replicas: 2
+  matchmaker_imagetag: 1.10
+
+  playerprofile_replicas: 1
+  playerprofile_imagetag: 1.4

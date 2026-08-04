@@ -1,0 +1,10 @@
+# Standard shared dev cluster. Copy to <user>-dev-buildresp.yaml for a
+# personal cluster -- personal resp files stay local and are never committed.
+includes:
+  - buildconfig/include/defaults.yaml
+  - buildconfig/include/projects.yaml
+  - buildconfig/include/workspaces.yaml
+
+params:
+  clustername: $(USERNAME)-dev
+  loglevel: Debug

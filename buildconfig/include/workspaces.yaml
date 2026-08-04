@@ -1,0 +1,5 @@
+# Workspaces group projects that deploy together. Order is deploy order.
+workspaces:
+  game:
+    - playerprofile
+    - matchmaker

@@ -1,0 +1,8 @@
+# Every deployable project: where its code lives and which manifest deploys it.
+projects:
+  matchmaker:
+    path: services/Matchmaker
+    manifest: services/Matchmaker/deploy/matchmaker.yaml
+  playerprofile:
+    path: services/PlayerProfile
+    manifest: services/PlayerProfile/deploy/playerprofile.yaml
