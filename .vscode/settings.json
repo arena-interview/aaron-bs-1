@@ -1,0 +1,6 @@
+{
+    "python.defaultInterpreterPath": "/Users/jordan/.venvs/mystic/bin/python",
+    "editor.formatOnSave": true,
+    "dotnet.formatting.organizeImportsOnFormat": true,
+    "files.trimTrailingWhitespace": true
+}

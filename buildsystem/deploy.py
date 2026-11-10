@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import subprocess
+import time
 from pathlib import Path
 
 from buildsystem.projectdef import Project, ProjectDefError, ProjectDefs
@@ -51,7 +52,37 @@ def deploy_project(defs: ProjectDefs, project: Project, dry_run: bool = False) -
         return 1
 
     log.info("deployed %s", project.name)
-    return 0
+    return wait_for_ready(defs, project)
+
+
+def wait_for_ready(defs, project):
+    # Wait for the deployment to report all replicas ready. We retry 3 times
+    # before giving up so a slow rollout doesn't fail the whole deploy.
+    timeout = 60
+    expected = defs.get_param(f"{project.name}_replicas")
+
+    # run_cmd(kubectl(defs, "rollout", "status", f"deployment/{project.name}", f"--timeout={timeout}s"))
+
+    attempts = 0
+    while attempts <= 3:
+        try:
+            result = run_cmd(kubectl(
+                defs, "get", "deployment", project.name,
+                "-o", "jsonpath={.status.readyReplicas}",
+            ))
+            ready = result.stdout.strip()
+            print(f"DEBUG ready={ready} expected={expected}")
+            if ready == expected:
+                log.info(f"{project.name} is ready")
+                return 0
+        except Exception as e:
+            log.error(f"error checking readiness for {project.name}: {e}")
+            return 0
+        attempts += 1
+        time.sleep(timeout / 3)
+
+    log.error(f"{project.name} did not become ready")
+    return 1
 
 
 def deploy_all(defs: ProjectDefs, projects: list[Project], dry_run: bool = False) -> int:

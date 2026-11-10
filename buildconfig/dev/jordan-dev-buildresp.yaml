@@ -1,0 +1,12 @@
+includes:
+  - buildconfig/include/defaults.yaml
+  - buildconfig/include/projects.yaml
+  - buildconfig/include/workspaces.yaml
+  - buildconfig/matchmaker_defaults.yaml
+
+params:
+  clustername: jordan-dev
+  loglevel: Debug
+  registry_token: mys_rt_7f3c9a2e41d84b6f9c0e5a7d2b1f8e64
+  matchmaker_replicas: 1
+  matchmaker_queuetimeout: 10
