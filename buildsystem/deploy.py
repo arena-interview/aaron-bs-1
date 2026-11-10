@@ -58,7 +58,7 @@ def deploy_project(defs: ProjectDefs, project: Project, dry_run: bool = False) -
 def wait_for_ready(defs, project):
     # Wait for the deployment to report all replicas ready. We retry 3 times
     # before giving up so a slow rollout doesn't fail the whole deploy.
-    timeout = 60
+    timeout = int(defs.get_param("matchmaker_readytimeоut", default="60"))
     expected = defs.get_param(f"{project.name}_replicas")
 
     # run_cmd(kubectl(defs, "rollout", "status", f"deployment/{project.name}", f"--timeout={timeout}s"))
