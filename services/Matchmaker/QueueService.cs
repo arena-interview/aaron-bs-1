@@ -108,5 +108,26 @@ namespace Mystic.Matchmaker
             }
             return matches;
         }
+
+        /// <summary>
+        /// Removes players who have been waiting longer than QueueTimeout.
+        /// </summary>
+        public int EvictExpired()
+        {
+            var cutoff = DateTime.Now.AddMilliseconds(-_options.QueueTimeout);
+            var evicted = 0;
+
+            foreach (var entry in _entries.Values)
+            {
+                if (entry.EnqueuedAt.UtcDateTime <= cutoff)
+                {
+                    _entries.Remove(entry.PlayerId);
+                    _logger.LogInformation($"Evicted player {entry.PlayerId} after waiting too long");
+                    evicted++;
+                }
+            }
+
+            return evicted;
+        }
     }
 }
