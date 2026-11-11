@@ -80,5 +80,18 @@ namespace Mystic.Tests
             Assert.Empty(queue.TryFormMatches());
             Assert.Equal(2, queue.Count);
         }
+
+        [Fact]
+        public void EvictExpired_RemovesPlayersPastTimeout()
+        {
+            var queue = CreateQueue();
+            queue.Enqueue("p1");
+            queue.Enqueue("p2");
+
+            _time.Advance(TimeSpan.FromMinutes(10));
+
+            Assert.Equal(2, queue.EvictExpired());
+            Assert.Equal(0, queue.Count);
+        }
     }
 }
