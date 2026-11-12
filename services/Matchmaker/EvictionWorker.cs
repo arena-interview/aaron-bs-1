@@ -18,7 +18,7 @@ public class EvictionWorker : BackgroundService
         {
             var count = _queue.EvictExpired();
             if (count > 0)
-                _logger.LogInformation($"Eviction pass removed {count} players");
+                _logger.LogInformation($"Evicted {count} players from queue");
 
             await Task.Delay(5000);
         }
