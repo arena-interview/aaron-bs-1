@@ -31,7 +31,7 @@ def run_cmd(
 def wait_for(
     predicate: Callable[[], bool],
     timeout_s: float,
-    interval_s: float = 2.0,
+    interval_s: float = 0.5,
     description: str = "condition",
 ) -> bool:
     """Poll ``predicate`` until it returns True or ``timeout_s`` elapses.

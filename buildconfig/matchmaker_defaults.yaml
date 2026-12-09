@@ -1,0 +1,3 @@
+params:
+  matchmaker_queuetimeout: 30   # seconds a player can wait in queue before eviction
+  matchmaker_readytimeout: 300  # seconds to wait for the deployment to come up

@@ -4,6 +4,7 @@ includes:
   - buildconfig/include/defaults.yaml
   - buildconfig/include/projects.yaml
   - buildconfig/include/workspaces.yaml
+  - buildconfig/matchmaker_defaults.yaml
 
 params:
   clustername: $(USERNAME)-dev

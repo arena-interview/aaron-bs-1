@@ -24,6 +24,8 @@ spec:
               value: "8080"
             - name: Logging__LogLevel__Default
               value: "$(loglevel)"
+            - name: Matchmaker__QueueTimeout
+              value: "$(matchmaker_queuetimeout)"
           livenessProbe:
             httpGet:
               path: /healthz

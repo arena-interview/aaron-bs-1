@@ -7,6 +7,7 @@ builder.Services.Configure<MatchmakerOptions>(builder.Configuration.GetSection(M
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<QueueService>();
 builder.Services.AddHostedService<MatchingWorker>();
+builder.Services.AddHostedService<EvictionWorker>();
 
 var app = builder.Build();
 
